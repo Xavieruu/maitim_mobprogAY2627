@@ -1,52 +1,82 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../constants.dart';
-import 'package:maitim_mobprog/widgets/custom_text.dart';
+import 'custom_text.dart';
 
-class NewsFeedCard extends StatelessWidget {
+// Formerly NewsFeedCard. Used by the newsfeed and the profile wall posts.
+class PostCard extends StatelessWidget {
+  static const double _avatarRadius = 20;
+
   final String userName;
   final String postContent;
   final String date;
   final int numOfLikes;
-  final bool hasImage;
-  final String? imagePath;
-  final String? avatarPath;
-  const NewsFeedCard({
+  final String imageUrl; // asset path or network URL, empty = no image
+  final String profileImageUrl; // asset path or network URL, empty = icon
+
+  const PostCard({
     super.key,
     required this.userName,
     required this.postContent,
-    this.numOfLikes = 0,
-    this.hasImage = false,
-    this.imagePath,
-    this.avatarPath,
     required this.date,
+    this.numOfLikes = 0,
+    this.imageUrl = '',
+    this.profileImageUrl = '',
   });
 
-  // Round profile picture; falls back to a person icon when no avatar is given.
+  // Round profile picture. Falls back to a person icon when the value is
+  // empty or the image cannot be loaded.
   Widget _buildAvatar(double radius) {
+    final provider = imageProviderFor(profileImageUrl);
+    final Widget fallback =
+        Icon(Icons.person, size: radius * 1.2, color: Colors.black54);
+
     return CircleAvatar(
       radius: radius,
       backgroundColor: Colors.grey[300],
-      backgroundImage: avatarPath != null ? AssetImage(avatarPath!) : null,
-      child: avatarPath == null
-          ? Icon(Icons.person, size: radius * 1.2, color: Colors.black54)
-          : null,
+      child: provider == null
+          ? fallback
+          : ClipOval(
+              child: Image(
+                image: provider,
+                width: radius * 2,
+                height: radius * 2,
+                fit: BoxFit.cover,
+                errorBuilder: (context, error, stackTrace) => fallback,
+              ),
+            ),
     );
   }
 
-  // Dynamic image area: nothing / placeholder / real image.
+  // Post image: nothing when empty, grey box if it fails to load.
   Widget _buildPostImage() {
-    if (!hasImage) return SizedBox(height: ScreenUtil().setHeight(1));
-    if (imagePath == null) return const Placeholder();
+    final provider = imageProviderFor(imageUrl);
+    if (provider == null) return SizedBox(height: ScreenUtil().setHeight(1));
+
+    final double height = ScreenUtil().setHeight(200);
     return ClipRRect(
       borderRadius: BorderRadius.circular(ScreenUtil().setSp(8)),
-      child: Image.asset(
-        imagePath!,
+      child: Image(
+        image: provider,
         width: double.infinity,
-        height: ScreenUtil().setHeight(200),
+        height: height,
         fit: BoxFit.cover,
-        // Shows the placeholder instead of crashing if the file is missing.
-        errorBuilder: (context, error, stackTrace) => const Placeholder(),
+        loadingBuilder: (context, child, progress) {
+          if (progress == null) return child;
+          return Container(
+            width: double.infinity,
+            height: height,
+            color: Colors.grey[200],
+            alignment: Alignment.center,
+            child: const CircularProgressIndicator(strokeWidth: 2),
+          );
+        },
+        errorBuilder: (context, error, stackTrace) => Container(
+          width: double.infinity,
+          height: height,
+          color: Colors.grey[300],
+          child: const Icon(Icons.broken_image, color: Colors.grey),
+        ),
       ),
     );
   }
@@ -63,7 +93,7 @@ class NewsFeedCard extends StatelessWidget {
             Row(
               mainAxisAlignment: MainAxisAlignment.start,
               children: [
-                _buildAvatar(ScreenUtil().setWidth(20)),
+                _buildAvatar(ScreenUtil().setWidth(_avatarRadius)),
                 SizedBox(
                   width: ScreenUtil().setWidth(10),
                 ),
@@ -158,7 +188,7 @@ class NewsFeedCard extends StatelessWidget {
 
             Row(
               children: [
-                _buildAvatar(ScreenUtil().setWidth(14)),
+                _buildAvatar(ScreenUtil().setWidth(_avatarRadius)),
                 SizedBox(
                   width: ScreenUtil().setWidth(10),
                 ),
@@ -167,11 +197,11 @@ class NewsFeedCard extends StatelessWidget {
                     padding:
                         EdgeInsets.fromLTRB(ScreenUtil().setSp(10), 0, 0, 0),
                     alignment: Alignment.centerLeft,
-                    height: ScreenUtil().setHeight(28),
+                    height: ScreenUtil().setHeight(36),
                     decoration: BoxDecoration(
                       color: Colors.grey[200],
                       borderRadius: BorderRadius.all(
-                          Radius.circular(ScreenUtil().setSp(14))),
+                          Radius.circular(ScreenUtil().setSp(18))),
                     ),
                     child: CustomText(
                       text: 'Write a comment...',

@@ -4,6 +4,7 @@ import 'package:maitim_mobprog/constants.dart';
 import 'package:maitim_mobprog/screens/home_screen.dart';
 import 'package:maitim_mobprog/screens/newsfeed_screen.dart';
 import 'package:maitim_mobprog/screens/notification_screen.dart';
+import 'package:maitim_mobprog/screens/profile_screen.dart';
 
 void main() => runApp(const MaitimFacebook());
 
@@ -27,6 +28,7 @@ class MaitimFacebook extends StatelessWidget {
           routes: {
             '/newsfeed': (context) => const NewsFeedScreen(),
             '/notification': (context) => const NotificationScreen(),
+            '/profile': (context) => const ProfileScreen(),
             '/home': (context) => const HomeScreen(),
           },
         );

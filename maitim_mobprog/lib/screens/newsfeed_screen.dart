@@ -1,28 +1,23 @@
 import 'package:flutter/material.dart';
-import '../widgets/newsfeed_card.dart';
+import '../widgets/post_card.dart';
 
 class NewsFeedScreen extends StatelessWidget {
   const NewsFeedScreen({super.key});
 
-  // Post data. Every post has its own likes and date.
-  // hasImage + imagePath  -> real image
-  // hasImage only         -> placeholder
-  // neither               -> no image area
   static const List<Map<String, dynamic>> _posts = [
     {
       'userName': 'Jose Protacio Rizal',
       'postContent': 'Wazzup facebook!',
       'numOfLikes': 10094,
       'date': 'October 11, 1969',
-      'avatarPath': 'assets/icons/rizal.png',
+      'profileImageUrl': 'assets/icons/rizal.png',
     },
     {
       'userName': 'Ashton Xavier Maitim',
       'postContent': 'My pet happy dog!',
       'numOfLikes': 149,
-      'hasImage': true,
-      'imagePath': 'assets/images/dog.jpg',
-      'avatarPath': 'assets/icons/cute.png',
+      'imageUrl': 'assets/images/dog.jpg',
+      'profileImageUrl': 'assets/icons/cute.png',
       'date': 'November 19, 2026',
     },
     {
@@ -30,31 +25,29 @@ class NewsFeedScreen extends StatelessWidget {
       'postContent': 'New playlist soon?',
       'numOfLikes': 61300,
       'date': 'November 22, 2026',
-      'avatarPath': 'assets/icons/bruno.png',
+      'profileImageUrl': 'assets/icons/bruno.png',
     },
     {
       'userName': 'Jade Ashley Bino',
       'postContent': 'Finally finished our lab activity!',
       'numOfLikes': 87,
       'date': 'November 22, 2026',
-      'avatarPath': 'assets/icons/jade.png',
+      'profileImageUrl': 'assets/icons/jade.png',
     },
     {
       'userName': 'Taylor Swift',
       'postContent': 'Happy weekend, everyone!',
       'numOfLikes': 78200,
-      'hasImage': true,
       'date': 'November 21, 2026',
-      'avatarPath': 'assets/icons/taylor.png',
-      'imagePath': 'assets/images/taylor.png',
+      'profileImageUrl': 'assets/icons/taylor.png',
+      'imageUrl': 'assets/images/taylor.png',
     },
     {
       'userName': 'Stephen Curry',
       'postContent': 'Gold medal for the win!',
       'numOfLikes': 41200,
-      'hasImage': true,
-      'imagePath': 'assets/images/curry.png',
-      'avatarPath': 'assets/icons/wardell.png',
+      'imageUrl': 'assets/images/curry.png',
+      'profileImageUrl': 'assets/icons/wardell.png',
       'date': 'November 20, 2026',
     },
     {
@@ -62,29 +55,31 @@ class NewsFeedScreen extends StatelessWidget {
       'postContent': 'Quiz tomorrow. Send help.',
       'numOfLikes': 12,
       'date': 'November 18, 2026',
+      'profileImageUrl': 'assets/icons/karl.png',
     },
     {
       'userName': 'Lebron James',
       'postContent': 'LEBROOOOOOOOOOOOOOONNNNN',
       'numOfLikes': 52300,
       'date': 'November 17, 2026',
-      'avatarPath': 'assets/icons/lebron.png',
+      'profileImageUrl': 'assets/icons/lebron.png',
     },
     {
       'userName': 'Sophia Abegail Dagoc',
       'postContent': 'Ganda lang!',
       'numOfLikes': 230,
-      'hasImage': true,
       'date': 'November 15, 2026',
-      'avatarPath': 'assets/icons/soph.png',
-      'imagePath': 'assets/images/sophia.png',
+      'profileImageUrl': 'assets/icons/soph.png',
+      'imageUrl': 'assets/images/sophia.png',
     },
     {
+      // Network post image example
       'userName': 'Jerrymie Liwag',
       'postContent': 'Chillin like a villain',
       'numOfLikes': 56,
       'date': 'November 14, 2026',
-      'avatarPath': 'assets/icons/jm.png',
+      'profileImageUrl': 'assets/icons/jm.png',
+      'imageUrl': 'https://picsum.photos/id/1074/600/400',
     },
   ];
 
@@ -94,14 +89,13 @@ class NewsFeedScreen extends StatelessWidget {
       itemCount: _posts.length,
       itemBuilder: (context, index) {
         final post = _posts[index];
-        return NewsFeedCard(
-          userName: post['userName'],
-          postContent: post['postContent'],
+        return PostCard(
+          userName: post['userName'] ?? '',
+          postContent: post['postContent'] ?? '',
           numOfLikes: post['numOfLikes'] ?? 0,
-          hasImage: post['hasImage'] ?? false,
-          imagePath: post['imagePath'],
-          avatarPath: post['avatarPath'],
-          date: post['date'],
+          date: post['date'] ?? '',
+          imageUrl: post['imageUrl'] ?? '',
+          profileImageUrl: post['profileImageUrl'] ?? '',
         );
       },
     );

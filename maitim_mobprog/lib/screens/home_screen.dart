@@ -4,6 +4,7 @@ import '../constants.dart';
 import '../widgets/custom_text.dart';
 import 'newsfeed_screen.dart';
 import 'notification_screen.dart';
+import 'profile_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -16,8 +17,9 @@ class _HomeScreenState extends State<HomeScreen> {
   int _selectedIndex = 0;
   final PageController _pageController = PageController();
 
-  // AppBar title changes with the selected tab (Enhancement 2)
-  final List<String> _titles = [APP_NAME, 'Notifications', 'Profile'];
+  // AppBar title changes with the selected tab.
+  // The last one is your full name, shown in bold on the Profile tab.
+  final List<String> _titles = [APP_NAME, 'Notifications', PROFILE_NAME];
 
   @override
   void dispose() {
@@ -27,32 +29,25 @@ class _HomeScreenState extends State<HomeScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final bool isHome = _selectedIndex == 0;
-
     return Scaffold(
       appBar: AppBar(
         shadowColor: FB_TEXT_COLOR_WHITE,
         elevation: 2,
         title: CustomText(
           text: _titles[_selectedIndex],
-          fontSize: ScreenUtil().setSp(isHome ? 25 : 20),
-          color: isHome ? FB_PRIMARY : Colors.black,
-          fontFamily: isHome ? 'Klavika' : 'Frutiger',
-          fontWeight: isHome ? FontWeight.normal : FontWeight.bold,
+          fontSize: ScreenUtil().setSp(25),
+          color: FB_PRIMARY,
+          fontFamily: 'Klavika',
+          fontWeight:
+              _selectedIndex == 2 ? FontWeight.bold : FontWeight.normal,
         ),
       ),
       body: PageView(
         controller: _pageController,
-        children: <Widget>[
-          const NewsFeedScreen(),
-          const NotificationScreen(),
-          Center(
-            child: CustomText(
-              text: 'Profile',
-              fontSize: ScreenUtil().setSp(16),
-              color: Colors.black,
-            ),
-          ),
+        children: const <Widget>[
+          NewsFeedScreen(),
+          NotificationScreen(),
+          ProfileScreen(),
         ],
         onPageChanged: (page) {
           setState(() {
@@ -60,7 +55,6 @@ class _HomeScreenState extends State<HomeScreen> {
           });
         },
       ),
-      // Enhancement 3: added a third item (Profile)
       bottomNavigationBar: BottomNavigationBar(
         showSelectedLabels: false,
         showUnselectedLabels: false,
