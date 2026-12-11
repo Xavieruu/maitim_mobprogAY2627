@@ -27,14 +27,14 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
   // Enhancement 5: photos for the GridView.
   static const List<String> _photoList = [
-    'https://picsum.photos/id/237/400/400',
+    'assets/images/ash10(1).png',
     'assets/images/dog.jpg',
-    'https://picsum.photos/id/1025/400/400',
-    'https://picsum.photos/id/1074/400/400',
-    'https://flutter.github.io/assets-for-api-docs/assets/widgets/owl.jpg',
-    'https://picsum.photos/id/1018/400/400',
-    'https://picsum.photos/id/1062/400/400',
-    'assets/icons/cute.png',
+    'assets/images/ash10(2).png',
+    'assets/images/cat.png',
+    'assets/images/ash10(3).png',
+    'assets/images/bunny.png',
+    'assets/images/ash10(4).png',
+    'assets/images/hedgehog.png',
   ];
 
   // Cover photo: grey background if the value is empty or fails to load.
@@ -249,7 +249,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
           ),
           PostCard(
             userName: _fullName,
-            postContent: 'Exploring Flutter network images and custom widgets!',
+            postContent: 'Kain ano tara?',
             numOfLikes: 100,
             date: 'December 3, 2026',
             imageUrl: 'https://picsum.photos/id/237/600/400',
@@ -257,7 +257,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
           ),
           PostCard(
             userName: _fullName,
-            postContent: 'Testing local asset image in PostCard.',
+            postContent: 'I love my dog so much!',
             numOfLikes: 100,
             date: 'December 2, 2026',
             imageUrl: 'assets/images/dog.jpg',
@@ -269,6 +269,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
   }
 
   // Enhancement 4: About tab reuses CustomInformation (formerly notification).
+  // atProfile: true means tapping an item does not open the detail screen.
   Widget _about() {
     return Column(
       children: [
@@ -277,7 +278,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
           post: 'National University Manila',
           description: 'Bachelor of Science in Information Technology',
           icon: Icon(Icons.school, size: ScreenUtil().setSp(35)),
-          imageUrl: 'assets/images/national-u.png',
+          profileImageUrl: 'assets/images/national-u.png',
+          atProfile: true,
         ),
         const Divider(height: 1),
         CustomInformation(
@@ -285,7 +287,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
           post: 'Flutter, React, Node.js',
           description: 'Web and mobile development',
           icon: Icon(Icons.code, size: ScreenUtil().setSp(35)),
-          imageUrl: 'assets/images/techstack.png',
+          profileImageUrl: 'assets/images/techstack.png',
+          atProfile: true,
         ),
         const Divider(height: 1),
         CustomInformation(
@@ -293,14 +296,16 @@ class _ProfileScreenState extends State<ProfileScreen> {
           post: 'Sleeping, Gaming, Coding',
           description: 'Esports',
           icon: Icon(Icons.sports_esports, size: ScreenUtil().setSp(35)),
-          imageUrl: 'assets/images/interest.png',
+          profileImageUrl: 'assets/images/interest.png',
+          atProfile: true,
         ),
         const Divider(height: 1),
         const CustomInformation(
           name: 'Pets',
           post: 'A very happy dog',
           description: 'See the Photos tab',
-          imageUrl: 'assets/images/dog.jpg',
+          profileImageUrl: 'assets/images/dog.jpg',
+          atProfile: true,
         ),
       ],
     );
