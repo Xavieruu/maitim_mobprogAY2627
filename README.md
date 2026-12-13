@@ -20,3 +20,7 @@ My challenges were small mistakes: Flutter already has a Notification class so I
 # Laboratory 3: Discussion
 
 During the production of Lab. Act 3, the challenges that I encountered was after renaming the files and classes, the imports in the other screens broke until I updated every file that used them including some names inside the files. The TabBarView also needs a fixed height inside the scroll view, which leaves blank space under the shorter tabs. I addressed these by fixing the first error in the Problems tab and testing each tab one at a time to make sure.
+
+# Laboratory 4: Discussion
+
+During the production of Lab. Act 4, I made the PostCard and the notification items clickable by wrapping them in an InkWell that pushes the DetailScreen with Navigator.push, passing the name, content, date, likes and images. The challenge that I encountered was the like counter, because the DetailScreen in the snippet is a StatelessWidget, so the number could not change on the screen. I changed it to a StatefulWidget and used setState to add one like every time the button is pressed. Another one is that CustomInformation now has new parameters (profileImageUrl, atProfile, date, imageUrl, numOfLikes), so I had to update the notification screen and the About tab in the profile to use them. The notification icon is now a round image, and it still shows the person icon when there is no image.
